@@ -13,22 +13,22 @@
         
         body {
             background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            min-height: 100vh;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             color: white;
-            overflow: hidden;
             position: relative;
+            padding: 20px;
         }
         
         /* Efeito de partículas flutuantes */
         .particles {
-            position: absolute;
+            position: fixed;
             width: 100%;
             height: 100%;
             overflow: hidden;
+            top: 0;
+            left: 0;
+            z-index: 1;
         }
         
         .particle {
@@ -62,11 +62,18 @@
         }
         
         /* Container principal */
-        .welcome-container {
-            text-align: center;
-            z-index: 10;
+        .main-container {
             position: relative;
-            animation: fadeInUp 1s ease-out;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease-out;
         }
         
         @keyframes fadeInUp {
@@ -80,18 +87,17 @@
             }
         }
         
-        /* Ícone de boas-vindas */
         .welcome-icon {
-            width: 120px;
-            height: 120px;
+            width: 100px;
+            height: 100px;
             background: rgba(255, 255, 255, 0.2);
             backdrop-filter: blur(10px);
             border-radius: 50%;
-            margin: 0 auto 30px;
+            margin: 0 auto 20px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 60px;
+            font-size: 50px;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
             animation: pulse 2s infinite;
         }
@@ -99,20 +105,17 @@
         @keyframes pulse {
             0%, 100% {
                 transform: scale(1);
-                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
             }
             50% {
                 transform: scale(1.05);
-                box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
             }
         }
         
         h1 {
-            font-size: 70px;
+            font-size: 48px;
             font-weight: 700;
             text-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
-            margin-bottom: 20px;
-            letter-spacing: -1px;
+            margin-bottom: 10px;
         }
         
         .name-highlight {
@@ -120,55 +123,100 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            display: inline-block;
-            animation: shimmer 3s infinite;
         }
         
-        @keyframes shimmer {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.8; }
+        .perfil-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
         
         .subtitle {
-            font-size: 24px;
-            font-weight: 300;
+            font-size: 20px;
             opacity: 0.95;
-            margin-bottom: 40px;
+            margin-top: 15px;
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
         }
         
-        /* Card de informações */
-        .info-card {
+        /* Produtos Section */
+        .produtos-section {
+            margin-top: 50px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        
+        .section-title {
+            font-size: 32px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .produtos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .produto-card {
             background: rgba(255, 255, 255, 0.15);
             backdrop-filter: blur(10px);
             border-radius: 20px;
-            padding: 30px 50px;
-            margin-top: 40px;
+            padding: 25px;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
             border: 1px solid rgba(255, 255, 255, 0.2);
-            animation: slideIn 1s ease-out 0.5s both;
+            transition: all 0.3s ease;
+            cursor: pointer;
         }
         
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .produto-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.2);
         }
         
-        .info-card p {
-            font-size: 18px;
-            line-height: 1.8;
-            margin: 10px 0;
+        .produto-nome {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .produto-categoria {
+            display: inline-block;
+            padding: 5px 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .produto-preco {
+            font-size: 28px;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Logout Button */
+        .logout-container {
+            text-align: center;
+            margin-top: 50px;
+            padding-bottom: 50px;
         }
         
         .logout-btn {
             display: inline-block;
-            margin-top: 30px;
             padding: 15px 40px;
             background: rgba(255, 255, 255, 0.25);
             backdrop-filter: blur(10px);
@@ -180,6 +228,8 @@
             font-size: 16px;
             transition: all 0.3s ease;
             box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
         .logout-btn:hover {
@@ -188,32 +238,139 @@
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
         }
         
-        /* Ondas decorativas */
-        .wave {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 100px;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="rgba(255,255,255,0.1)"/></svg>');
-            background-size: cover;
-            animation: waveAnimation 10s linear infinite;
+        /* Flash Messages */
+        .flash-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            max-width: 400px;
         }
         
-        @keyframes waveAnimation {
-            0% { background-position-x: 0; }
-            100% { background-position-x: 1200px; }
+        .flash-message {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideInRight 0.4s ease-out, fadeOut 0.4s ease-out 4.6s;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: translateX(400px);
+            }
+        }
+        
+        .flash-message.success {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.95), rgba(56, 142, 60, 0.95));
+            color: white;
+        }
+        
+        .flash-message.error {
+            background: linear-gradient(135deg, rgba(244, 67, 54, 0.95), rgba(211, 47, 47, 0.95));
+            color: white;
+        }
+        
+        .flash-message.warning {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.95), rgba(255, 160, 0, 0.95));
+            color: #333;
+        }
+        
+        .flash-message.info {
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.95), rgba(25, 118, 210, 0.95));
+            color: white;
+        }
+        
+        .flash-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        
+        .flash-content {
+            flex: 1;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        
+        .flash-close {
+            background: none;
+            border: none;
+            color: inherit;
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .flash-close:hover {
+            opacity: 1;
         }
         
         @media (max-width: 768px) {
-            h1 { font-size: 45px; }
-            .subtitle { font-size: 18px; }
-            .info-card { padding: 25px 30px; }
-            .welcome-icon { width: 90px; height: 90px; font-size: 45px; }
+            h1 { font-size: 32px; }
+            .subtitle { font-size: 16px; }
+            .section-title { font-size: 24px; }
+            .produtos-grid {
+                grid-template-columns: 1fr;
+            }
+            .welcome-icon { 
+                width: 80px; 
+                height: 80px; 
+                font-size: 40px; 
+            }
+            
+            .flash-container {
+                left: 10px;
+                right: 10px;
+                max-width: none;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Flash Messages -->
+    <div class="flash-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="flash-message {{ category }}">
+                    <span class="flash-icon">
+                        {% if category == 'success' %}✓
+                        {% elif category == 'error' %}✕
+                        {% elif category == 'warning' %}⚠
+                        {% else %}ℹ{% endif %}
+                    </span>
+                    <div class="flash-content">{{ message }}</div>
+                    <button class="flash-close" onclick="this.parentElement.remove()">×</button>
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
     <div class="particles">
         <div class="particle"></div>
         <div class="particle"></div>
@@ -223,20 +380,35 @@
         <div class="particle"></div>
     </div>
 
-    <div class="welcome-container">
-        <div class="welcome-icon">👋</div>
-        <h1>Bem-vindo, <span class="name-highlight">{{ name }}</span>!</h1>
-        <p class="subtitle">É ótimo ter você de volta</p>
-        
-        <div class="info-card">
-            <p>✨ Login realizado com sucesso</p>
-            <p>🎯 Você está pronto para começar</p>
-            <p>🚀 Aproveite sua experiência</p>
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="welcome-icon">👋</div>
+            <h1>Bem-vindo, <span class="name-highlight">{{ name }}</span>!</h1>
+            <div class="perfil-badge">{{ perfil }}</div>
+            <p class="subtitle">Confira nossos produtos disponíveis</p>
         </div>
         
-        <a href="#" class="logout-btn">Sair</a>
+        <!-- Produtos Section -->
+        <div class="produtos-section">
+            <h2 class="section-title">🛒 Nossos Produtos</h2>
+            <div class="produtos-grid">
+                {% for produto in produtos %}
+                <div class="produto-card">
+                    <div class="produto-nome">{{ produto.nome }}</div>
+                    <div class="produto-categoria">{{ produto.categoria }}</div>
+                    <div class="produto-preco">R$ {{ "%.2f"|format(produto.preco) }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <!-- Logout -->
+        <div class="logout-container">
+            <form method="POST" action="/logout" style="display: inline;">
+                <button type="submit" class="logout-btn">Sair</button>
+            </form>
+        </div>
     </div>
-    
-    <div class="wave"></div>
 </body>
 </html>
